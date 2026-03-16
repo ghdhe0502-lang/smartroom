@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amir Gamal | IoT Academy</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --secondary: #7c3aed;
+            --bg: #f1f5f9;
+            --card-bg: #ffffff;
+            --text: #0f172a;
+            --sub-text: #475569;
+        }
+
+        [data-theme="dark"] {
+            --bg: #020617;
+            --card-bg: #1e293b;
+            --text: #f1f5f9;
+            --sub-text: #94a3b8;
+        }
+
+        * { box-sizing: border-box; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding-top: 80px;
+        }
+
+        /* Navbar */
+        nav {
+            position: fixed; top: 0; width: 100%; z-index: 1000;
+            background: var(--card-bg);
+            padding: 15px 30px;
+            display: flex; justify-content: space-between; align-items: center;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+        }
+
+        .logo { font-weight: bold; font-size: 1.4rem; color: var(--primary); }
+        .logo span { color: var(--text); font-size: 0.9rem; margin-right: 5px; }
+
+        #theme-btn {
+            background: var(--primary); color: white; border: none;
+            padding: 10px 15px; border-radius: 12px; cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center; padding: 60px 20px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white; border-radius: 0 0 50px 50px;
+            margin-bottom: 40px;
+        }
+
+        .container { max-width: 1100px; margin: auto; padding: 20px; }
+
+        .level-header {
+            margin: 40px 0 20px; padding-right: 15px;
+            border-right: 4px solid var(--primary);
+        }
+
+        .level-header span { color: var(--primary); font-weight: bold; font-size: 0.8rem; display: block; }
+
+        /* Video Cards */
+        .video-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .video-card {
+            background: var(--card-bg); border-radius: 20px; overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .video-card:hover { transform: translateY(-10px); box-shadow: 0 20px 35px rgba(0,0,0,0.1); }
+
+        .thumb-container { position: relative; display: block; overflow: hidden; }
+        .thumb-container img { width: 100%; display: block; transition: 0.5s; }
+        .video-card:hover .thumb-container img { transform: scale(1.1); }
+
+        .play-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.3); display: flex; justify-content: center; align-items: center;
+            color: white; font-size: 50px; opacity: 0.8;
+        }
+
+        .video-body { padding: 20px; }
+        .video-body h3 { margin: 0 0 10px; font-size: 1.2rem; }
+        .video-body p { color: var(--sub-text); font-size: 0.9rem; line-height: 1.6; }
+
+        /* Floating WhatsApp */
+        .float-wa {
+            position: fixed; bottom: 30px; left: 30px;
+            background: #25d366; color: white; width: 60px; height: 60px;
+            border-radius: 50%; display: flex; justify-content: center; align-items: center;
+            font-size: 30px; box-shadow: 0 10px 20px rgba(37, 211, 102, 0.3); z-index: 1000;
+        }
+
+        footer {
+            margin-top: 80px; padding: 60px 20px; background: var(--card-bg);
+            text-align: center; border-radius: 50px 50px 0 0;
+        }
+
+        .contact-link { color: var(--primary); text-decoration: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo">Amir Gamal <span>| Smart Home Expert</span></div>
+    <button id="theme-btn"><i class="fas fa-moon"></i></button>
+</nav>
+
+<section class="hero">
+    <h1 data-aos="fade-down">Smart Room Academy</h1>
+    <p data-aos="fade-up">تعلم بناء غرفتك الذكية بنفسك مع المتحكم ESP32</p>
+</section>
+
+<div class="container">
+
+    <div class="level-header" data-aos="fade-right">
+        <span>LEVEL 01</span>
+        <h2>أساسيات الكهرباء والمتحكم</h2>
+    </div>
+    <div class="video-grid">
+        <div class="video-card" data-aos="zoom-in">
+            <a href="https://www.youtube.com/watch?v=L9Ln3NPiHK0" target="_blank" class="thumb-container">
+                <img src="https://img.youtube.com/vi/L9Ln3NPiHK0/maxresdefault.jpg" alt="Relay">
+                <div class="play-overlay"><i class="fab fa-youtube"></i></div>
+            </a>
+            <div class="video-body">
+                <h3>ESP32 & Relay Control</h3>
+                <p>تعلم كيفية التحكم في الأجهزة المنزلية (220 فولت) باستخدام الريليه.</p>
+            </div>
+        </div>
+        <div class="video-card" data-aos="zoom-in" data-aos-delay="100">
+            <a href="https://www.youtube.com/watch?v=eGxYDGFUdAw" target="_blank" class="thumb-container">
+                <img src="https://img.youtube.com/vi/eGxYDGFUdAw/maxresdefault.jpg" alt="LDR">
+                <div class="play-overlay"><i class="fab fa-youtube"></i></div>
+            </a>
+            <div class="video-body">
+                <h3>LDR Sensor - الإضاءة التلقائية</h3>
+                <p>بناء نظام يشعر بالظلام ويقوم بتشغيل الأنوار تلقائياً.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="level-header" data-aos="fade-right">
+        <span>LEVEL 02</span>
+        <h2>الأمان والاستشعار الذكي</h2>
+    </div>
+    <div class="video-grid">
+        <div class="video-card" data-aos="zoom-in">
+            <a href="https://www.youtube.com/watch?v=PcqiKy_rb24" target="_blank" class="thumb-container">
+                <img src="https://img.youtube.com/vi/PcqiKy_rb24/maxresdefault.jpg" alt="PIR">
+                <div class="play-overlay"><i class="fab fa-youtube"></i></div>
+            </a>
+            <div class="video-body">
+                <h3>Motion Sensor (PIR)</h3>
+                <p>تشغيل الأجهزة عند الإحساس بحركة وإطفاؤها عند خروج الشخص.</p>
+            </div>
+        </div>
+        <div class="video-card" data-aos="zoom-in" data-aos-delay="100">
+            <a href="https://www.youtube.com/watch?v=czhxwdbOjNc" target="_blank" class="thumb-container">
+                <img src="https://img.youtube.com/vi/czhxwdbOjNc/maxresdefault.jpg" alt="Door Lock">
+                <div class="play-overlay"><i class="fab fa-youtube"></i></div>
+            </a>
+            <div class="video-body">
+                <h3>Solenoid Door Lock</h3>
+                <p>تصميم نظام قفل إلكتروني لفتح وغلق الباب برمجياً.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="level-header" data-aos="fade-right">
+        <span>LEVEL 03</span>
+        <h2>التحكم المتقدم (صوتياً)</h2>
+    </div>
+    <div class="video-grid">
+        <div class="video-card" data-aos="zoom-in">
+            <a href="https://www.youtube.com/watch?v=PLM4MZdCLNM" target="_blank" class="thumb-container">
+                <img src="https://img.youtube.com/vi/PLM4MZdCLNM/maxresdefault.jpg" alt="Voice Control">
+                <div class="play-overlay"><i class="fab fa-youtube"></i></div>
+            </a>
+            <div class="video-body">
+                <h3>Advanced Voice Control</h3>
+                <p>مشروع متكامل للتحكم في الغرفة الذكية بالكامل عبر الأوامر الصوتية.</p>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<a href="https://wa.me/201101200723" class="float-wa" target="_blank">
+    <i class="fab fa-whatsapp"></i>
+</a>
+
+<footer>
+    <h2>تم التصميم بواسطة أمير بن جمال</h2>
+    <p>خبير أنظمة IoT والغرف الذكية</p>
+    <p>الهاتف: <a href="tel:01101200723" class="contact-link">01101200723</a></p>
+    <p>واتساب: <a href="https://wa.me/201101200723" class="contact-link" target="_blank">01101200723</a></p>
+    <p>&copy; 2026 Amir Gamal - All Rights Reserved</p>
+</footer>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init({ duration: 800, once: true });
+
+    const btn = document.getElementById('theme-btn');
+    btn.addEventListener('click', () => {
+        const theme = document.body.getAttribute('data-theme');
+        if (theme === 'dark') {
+            document.body.removeAttribute('data-theme');
+            btn.innerHTML = '<i class="fas fa-moon"></i>';
+        } else {
+            document.body.setAttribute('data-theme', 'dark');
+            btn.innerHTML = '<i class="fas fa-sun"></i>';
+        }
+    });
+</script>
+
+</body>
+</html>
