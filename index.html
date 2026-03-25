@@ -26,7 +26,7 @@
             --sub-text: #94a3b8;
         }
 
-        * { box-sizing: border-box; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        * { box-sizing: border-box; transition: all 0.3s ease; }
 
         body {
             font-family: 'Cairo', sans-serif;
@@ -34,59 +34,64 @@
             color: var(--text);
             margin: 0;
             padding-top: 80px;
+            overflow-x: hidden;
         }
 
         /* Navbar */
         nav {
             position: fixed; top: 0; width: 100%; z-index: 1000;
             background: var(--card-bg);
-            padding: 15px 30px;
+            padding: 10px 5%;
             display: flex; justify-content: space-between; align-items: center;
             box-shadow: 0 2px 15px rgba(0,0,0,0.1);
         }
 
-        .logo { font-weight: bold; font-size: 1.4rem; color: var(--primary); }
-        .logo span { color: var(--text); font-size: 0.9rem; margin-right: 5px; }
+        .logo { font-weight: bold; font-size: 1.3rem; color: var(--primary); }
+        .logo span { color: var(--text); font-size: 0.85rem; margin-right: 5px; }
 
         #theme-btn {
             background: var(--primary); color: white; border: none;
             padding: 10px 15px; border-radius: 12px; cursor: pointer;
         }
 
-        /* Hero Section */
+        /* Hero */
         .hero {
             text-align: center; padding: 60px 20px;
             background: linear-gradient(135deg, var(--primary), var(--secondary));
-            color: white; border-radius: 0 0 50px 50px;
+            color: white; border-radius: 0 0 40px 40px;
             margin-bottom: 40px;
         }
 
-        .container { max-width: 1100px; margin: auto; padding: 20px; }
+        .container { max-width: 1100px; margin: auto; padding: 0 20px; }
 
         .level-header {
-            margin: 40px 0 20px; padding-right: 15px;
+            margin: 40px 0 25px; padding-right: 15px;
             border-right: 4px solid var(--primary);
         }
 
         .level-header span { color: var(--primary); font-weight: bold; font-size: 0.8rem; display: block; }
 
-        /* Video Cards */
+        /* Video Grid */
         .video-grid {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
             gap: 25px;
+            margin-bottom: 50px;
         }
 
         .video-card {
             background: var(--card-bg); border-radius: 20px; overflow: hidden;
             box-shadow: 0 10px 25px rgba(0,0,0,0.05);
             border: 1px solid rgba(255,255,255,0.1);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
         }
 
-        .video-card:hover { transform: translateY(-10px); box-shadow: 0 20px 35px rgba(0,0,0,0.1); }
+        .video-card:hover { transform: translateY(-8px); }
 
-        .thumb-container { position: relative; display: block; overflow: hidden; }
-        .thumb-container img { width: 100%; display: block; transition: 0.5s; }
-        .video-card:hover .thumb-container img { transform: scale(1.1); }
+        .thumb-container { position: relative; display: block; aspect-ratio: 16/9; overflow: hidden; }
+        .thumb-container img { width: 100%; height: 100%; object-fit: cover; }
 
         .play-overlay {
             position: absolute; top: 0; left: 0; width: 100%; height: 100%;
@@ -94,11 +99,11 @@
             color: white; font-size: 50px; opacity: 0.8;
         }
 
-        .video-body { padding: 20px; }
-        .video-body h3 { margin: 0 0 10px; font-size: 1.2rem; }
+        .video-body { padding: 20px; flex-grow: 1; }
+        .video-body h3 { margin: 0 0 10px; font-size: 1.15rem; color: var(--primary); }
         .video-body p { color: var(--sub-text); font-size: 0.9rem; line-height: 1.6; }
 
-        /* Floating WhatsApp */
+        /* WhatsApp */
         .float-wa {
             position: fixed; bottom: 30px; left: 30px;
             background: #25d366; color: white; width: 60px; height: 60px;
@@ -108,10 +113,16 @@
 
         footer {
             margin-top: 80px; padding: 60px 20px; background: var(--card-bg);
-            text-align: center; border-radius: 50px 50px 0 0;
+            text-align: center; border-radius: 40px 40px 0 0;
         }
 
         .contact-link { color: var(--primary); text-decoration: none; font-weight: bold; }
+
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 1.8rem; }
+            nav { padding: 10px 15px; }
+            .logo span { display: none; }
+        }
     </style>
 </head>
 <body>
@@ -123,7 +134,7 @@
 
 <section class="hero">
     <h1 data-aos="fade-down">Smart Room Academy</h1>
-    <p data-aos="fade-up">تعلم بناء غرفتك الذكية بنفسك مع المتحكم ESP32</p>
+    <p data-aos="fade-up">تعلم بناء غرفتك الذكية بنفسك مع المتحكم ESP32 والآردوينو</p>
 </section>
 
 <div class="container">
@@ -184,7 +195,7 @@
 
     <div class="level-header" data-aos="fade-right">
         <span>LEVEL 03</span>
-        <h2>التحكم المتقدم (صوتياً)</h2>
+        <h2>التحكم المتقدم ولوحات المفاتيح</h2>
     </div>
     <div class="video-grid">
         <div class="video-card" data-aos="zoom-in">
@@ -195,6 +206,16 @@
             <div class="video-body">
                 <h3>Advanced Voice Control</h3>
                 <p>مشروع متكامل للتحكم في الغرفة الذكية بالكامل عبر الأوامر الصوتية.</p>
+            </div>
+        </div>
+        <div class="video-card" data-aos="zoom-in" data-aos-delay="100">
+            <a href="https://www.youtube.com/watch?v=guUwA_rfqh0" target="_blank" class="thumb-container">
+                <img src="https://i.ytimg.com/vi/guUwA_rfqh0/maxresdefault.jpg" alt="Keypad Arduino">
+                <div class="play-overlay"><i class="fab fa-youtube"></i></div>
+            </a>
+            <div class="video-body">
+                <h3>لوحة مفاتيح الأردوينو (Keypad)</h3>
+                <p>تعرف على كيفية استخدام الـ Keypad كأداة إدخال للأرقام والرموز في مشاريعك.</p>
             </div>
         </div>
     </div>
@@ -208,7 +229,6 @@
 <footer>
     <h2>تم التصميم بواسطة أمير بن جمال</h2>
     <p>خبير أنظمة IoT والغرف الذكية</p>
-    <p>الهاتف: <a href="tel:01101200723" class="contact-link">01101200723</a></p>
     <p>واتساب: <a href="https://wa.me/201101200723" class="contact-link" target="_blank">01101200723</a></p>
     <p>&copy; 2026 Amir Gamal - All Rights Reserved</p>
 </footer>
@@ -216,7 +236,6 @@
 <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 <script>
     AOS.init({ duration: 800, once: true });
-
     const btn = document.getElementById('theme-btn');
     btn.addEventListener('click', () => {
         const theme = document.body.getAttribute('data-theme');
@@ -229,6 +248,5 @@
         }
     });
 </script>
-
 </body>
 </html>
